@@ -10,13 +10,7 @@
 import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
 
-// Carica il .env accanto allo script (Node >= 20.12); le variabili già
-// presenti nell'ambiente hanno la precedenza.
-try {
-  process.loadEnvFile(join(__dirname, ".env"));
-} catch (e) {
-  if (e.code !== "ENOENT") throw e;
-}
+
 process.loadEnvFile() 
 // Indirizzo ESATTO del sito: se l'host non combacia il server risponde 421,
 // e Origin deve essere identico all'origine configurata.
